@@ -1,4 +1,5 @@
 
+
 # NetPractice: A Comprehensive Guide to Core Networking Concepts
 
 
@@ -453,7 +454,7 @@ These utilities are indispensable for any developer or network engineer.
 
 -   `nc -vz <host> <port>`: Instantly checks if a specific port is open and listening on a server. Perfect for a quick firewall or service status test.
 -   `python3 -m http.server <port>`: Creates a simple, temporary web server in your current directory. An incredibly fast way to share files over a local network.
--   `curl -L -O <URL>`: Downloads a file from a URL directly from your terminal, correctly following any redirects (`-L`).
+-   `curl -L -O <URL>`: Downloads a file from a URL directly from your terminal, correctly following any redirects (`-L`) and saving it with the original filename (`-O`).
 -   `ping <host>`: The classic tool for testing reachability. It also reveals packet loss (anything >0% is bad) and latency jitter (a high standard deviation in response times indicates an unstable connection).
 -   `whois <domain/IP>`: Investigates the ownership and registration details of a domain name or IP address block.
 -   `ipcalc <IP/CIDR>`: (Commonly on Linux) A powerful tool for planning and verifying subnets. It calculates network IDs, host ranges, broadcast addresses, and more from a CIDR address.
@@ -720,9 +721,9 @@ This section provides a level-by-level guide with hints and explanations to help
 3.  **Configure Client A's Route:** The client only knows its local network. To get anywhere else, it needs a default route.
     -   **Destination:** `0.0.0.0/0`
     -   **Next Hop:** The IP of its gateway, `Interface R11`.
-4.  **Configure Router R1's Route:** The router knows about its two directly connected networks. To get to the rest of the internet, it also needs a default route.
-    -   **Destination:** `0.0.0.0/0`
-    -   **Next Hop:** The IP of the Internet's interface it's connected to.
+4.  **Configure Router R1's Route:** The router knows about its two directly connected networks. To reach the target network in this level, it needs a specific route as configured in the level files.
+    -   **Destination:** `10.0.0.0/8`
+    -   **Next Hop:** `163.172.250.1` (The interface connected to the Internet)
 5.  **Configure the Internet's Route (The Key Step):** The internet needs to know how to get back to Client A's network.
     -   **Destination:** The *network address* of the Client A / R11 LAN (e.g., `40.178.145.128/25`).
     -   **Next Hop:** The IP of the router interface it's connected to (`Interface R12`).
@@ -844,4 +845,3 @@ This section provides a level-by-level guide with hints and explanations to help
   - 🎓 42 Intra: [ymazini](https://profile.intra.42.fr/users/ymazini)
   - 🐙 GitHub: [yomazini](https://github.com/yomazini)
   - 💼 LinkedIn: [Connect with me](https://www.linkedin.com/in/youssef-mazini/)
- 
